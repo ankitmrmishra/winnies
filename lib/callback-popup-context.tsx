@@ -1,11 +1,20 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState, ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  ReactNode,
+} from "react";
+import { usePathname } from "next/navigation";
 
 interface CallbackPopupContextType {
   isOpen: boolean;
   openPopup: () => void;
   closePopup: () => void;
+  isPackageOpen: boolean;
+  closePackage: () => void;
 }
 
 const CallbackPopupContext = createContext<CallbackPopupContextType | undefined>(
@@ -13,13 +22,34 @@ const CallbackPopupContext = createContext<CallbackPopupContextType | undefined>
 );
 
 export function CallbackPopupProvider({ children }: { children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const shouldAutoOpen = !pathname.startsWith("/booking");
 
-  const openPopup = useCallback(() => setIsOpen(true), []);
-  const closePopup = useCallback(() => setIsOpen(false), []);
+  const [isOpen, setIsOpen] = useState(shouldAutoOpen);
+  const [hasPendingPackage, setHasPendingPackage] = useState(shouldAutoOpen);
+  const [isPackageOpen, setIsPackageOpen] = useState(false);
+
+  const openPopup = useCallback(() => {
+    setIsPackageOpen(false);
+    setIsOpen(true);
+  }, []);
+
+  const closePopup = useCallback(() => {
+    setIsOpen(false);
+    if (hasPendingPackage) {
+      setHasPendingPackage(false);
+      setIsPackageOpen(true);
+    }
+  }, [hasPendingPackage]);
+
+  const closePackage = useCallback(() => {
+    setIsPackageOpen(false);
+  }, []);
 
   return (
-    <CallbackPopupContext.Provider value={{ isOpen, openPopup, closePopup }}>
+    <CallbackPopupContext.Provider
+      value={{ isOpen, openPopup, closePopup, isPackageOpen, closePackage }}
+    >
       {children}
     </CallbackPopupContext.Provider>
   );

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -12,22 +11,16 @@ import {
 import { useCallbackPopup } from "@/lib/callback-popup-context";
 
 export function PackageModal() {
-  const [isOpen, setIsOpen] = useState(true);
-  const { openPopup } = useCallbackPopup();
+  const { isPackageOpen, closePackage } = useCallbackPopup();
   const pathname = usePathname();
-
-  const closeOffer = () => {
-    setIsOpen(false);
-    openPopup();
-  };
 
   if (pathname.startsWith("/booking")) return null;
 
   return (
     <Dialog
-      open={isOpen}
+      open={isPackageOpen}
       onOpenChange={(open) => {
-        if (!open) closeOffer();
+        if (!open) closePackage();
       }}
     >
       <DialogContent className="w-fit max-w-[calc(100vw-2rem)] border-none bg-transparent p-0 shadow-none [&>button]:hidden">
@@ -43,8 +36,8 @@ export function PackageModal() {
           />
           <button
             type="button"
-            onClick={closeOffer}
-            aria-label="Close New Year offer and open the quote form"
+            onClick={closePackage}
+            aria-label="Close New Year offer"
             className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-gray-800 shadow-md transition-colors hover:bg-white"
           >
             <X className="h-5 w-5" />
