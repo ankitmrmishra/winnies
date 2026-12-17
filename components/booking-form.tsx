@@ -230,7 +230,7 @@ export const CallbackForm = forwardRef<CallbackFormHandle, Props>(
         <h3
           className={`${playfair.className} text-2xl text-emerald-800 mb-6 text-center`}
         >
-          Get Quote
+          Get Exclusive New Year Stay Packages And Offer
         </h3>
 
         <form id="callback_form" className="space-y-4" onSubmit={handleSubmit}>
