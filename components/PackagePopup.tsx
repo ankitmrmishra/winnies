@@ -27,7 +27,7 @@ export function PackageModal() {
         <DialogTitle className="sr-only">New Year package offer</DialogTitle>
         <div className="relative flex max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] items-center justify-center">
           <Image
-            src="/assets/popnewyear2027.jpeg"
+            src="/assets/NEWYEAR2026.jpeg"
             alt="New Year 2027 package offer"
             width={1199}
             height={1312}
